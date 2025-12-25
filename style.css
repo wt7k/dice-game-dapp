@@ -1,0 +1,134 @@
+/* 全局设置 */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #e0f7fa 0%, #fce4ec 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    color: #333;
+}
+
+/* 游戏卡片容器 */
+.game-card {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 2rem 3rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    text-align: center;
+    max-width: 500px;
+    width: 100%;
+    backdrop-filter: blur(10px);
+}
+
+h1 { color: #4a90e2; margin-top: 0;}
+h3 { color: #ec407a; margin-bottom: 10px; }
+
+/* 指南区域 */
+.guide-section {
+    background-color: #e3f2fd;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: left;
+    margin-bottom: 20px;
+    border: 1px solid #bbdefb;
+}
+.guide-section ol { padding-left: 25px; color: #555; font-size: 14px;}
+.guide-section li { margin-bottom: 5px; }
+
+/* 按钮通用样式 */
+button {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+button:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+button:disabled { background-color: #ccc; cursor: not-allowed; transform: none; }
+
+.btn-connect { background-color: #74a7e2; color: white; }
+.btn-play { background-color: #cf809a; color: white; width: 100%; margin-top: 10px;}
+
+.wallet-info { font-size: 14px; color: #777; margin-top: 10px; }
+hr { border: none; border-top: 1px solid #eee; margin: 20px 0; }
+
+/* --- 输入框样式 (重点修改部分) --- */
+.input-group { margin-bottom: 15px; text-align: left; }
+.input-group label { display: block; margin-bottom: 8px; color: #555; font-weight: 600;}
+
+/* 通用输入框和下拉菜单 */
+.input-group input[type="number"], 
+.input-group select {
+    width: 100%; 
+    padding: 12px;
+    border: 2px solid #e0e0e0; 
+    border-radius: 10px;
+    font-size: 16px; 
+    box-sizing: border-box;
+    transition: border-color 0.3s;
+    background: white;
+}
+.input-group input:focus, .input-group select:focus { border-color: #4a90e2; outline: none; }
+
+/* 【关键修复】单选框特定样式 */
+.radio-options {
+    display: flex;
+    flex-direction: column; /* 垂直排列选项 */
+    gap: 10px; /* 选项之间的间距 */
+    margin-top: 5px;
+}
+
+.radio-item {
+    display: flex;
+    align-items: center; /* 垂直居中对齐 */
+    cursor: pointer;
+}
+
+.input-group input[type="radio"] {
+    width: auto; /* 不再强行占满宽度 */
+    margin-right: 10px;
+    transform: scale(1.2); /* 稍微放大一点圆点 */
+    cursor: pointer;
+}
+
+.radio-item label {
+    display: inline; /* 让文字和圆点在一行 */
+    margin-bottom: 0;
+    font-weight: normal;
+    cursor: pointer;
+}
+.wallet-status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+/* 新增：余额显示样式 */
+.balance-display {
+    font-weight: bold;
+    color: #555;
+    background: #f5f5f5;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 14px;
+}
+#userBalance {
+    color: #4a90e2;
+}
+
+/* 调整图表容器 */
+.chart-container {
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.05);
+    border: 1px solid #eee;
+}
+/* 状态信息 */
+.status-message { margin-top: 20px; font-weight: 500; min-height: 24px; padding: 10px; border-radius: 8px;}
+.status-loading { color: #1565c0; background-color: #e3f2fd; }
+.status-win { color: #2e7d32; background-color: #e8f5e9; border: 1px solid #a5d6a7;}
+.status-lose { color: #c62828; background-color: #ffebee; border: 1px solid #ef9a9a;}
+.status-error { color: #c62828; }

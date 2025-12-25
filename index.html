@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>链上幸运骰子 Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/5.7.2/ethers.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="game-card">
+            <h1>🎲 链上幸运骰子 <span style="font-size:0.5em; color:#ec407a;">Pro</span></h1>
+            
+            <div class="wallet-status-bar">
+                <button id="connectBtn" class="btn-connect">连接钱包</button>
+                <div class="balance-display">
+                    余额: <span id="userBalance">--</span> ETH
+                </div>
+            </div>
+            <p id="walletAddress" class="wallet-info">未连接</p>
+
+            <hr>
+
+            <div class="play-section">
+                <div class="input-group">
+                    <label for="betAmount">下注金额 (ETH):</label>
+                    <input type="number" id="betAmount" placeholder="例如: 0.1" step="0.01" min="0.01">
+                </div>
+
+                <div class="input-group">
+                    <label>选择玩法:</label>
+                    <div class="radio-options">
+                        <div class="radio-item">
+                            <input type="radio" id="modeExact" name="gameMode" value="0" checked>
+                            <label for="modeExact">猜精确数字 (赔率 3倍)</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="modeBigSmall" name="gameMode" value="1">
+                            <label for="modeBigSmall">猜大小 (赔率 2倍)</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="modeEvenOdd" name="gameMode" value="2">
+                            <label for="modeEvenOdd">猜单双 (赔率 2倍)</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="input-group" id="guessInputArea">
+                    <label for="guessValue">您的猜测:</label>
+                    <select id="guessValue"></select>
+                </div>
+
+                <button id="playBtn" class="btn-play" disabled>🎲 掷骰子!</button>
+            </div>
+
+            <div class="chart-container" style="margin-top: 20px; padding: 10px; background: #fff; border-radius: 10px;">
+                <canvas id="pnlChart" width="400" height="200"></canvas>
+            </div>
+
+            <div id="statusMessage" class="status-message">准备就绪...</div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
